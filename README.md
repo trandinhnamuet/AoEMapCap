@@ -9,7 +9,8 @@ tua tới / lui, đổi tầm nhìn từng đội hoặc từng người, máy q
 giáp, zoom nét tới từng pixel game. Trong lúc ghi, app **tự phát hiện hack** và cho bạn **báo cáo** trận có hack.
 
 Giải nén zip là chạy, không cần cài đặt. Tool chạy **song song, bên ngoài game**, chỉ **đọc** bộ nhớ tiến trình game
-(ReadProcessMemory): không ghi bộ nhớ, không nạp DLL vào game. Cần thư mục game AoE-HD hoặc AOE1R trên máy để lấy đồ hoạ.
+(ReadProcessMemory): không ghi bộ nhớ, không nạp DLL vào game (riêng game của GPlay cần một bộ đọc nhỏ trong thư mục game,
+xem [Ghi trận chơi qua GPlay](#ghi-trận-chơi-qua-gplay)). Cần thư mục game AoE-HD hoặc AOE1R trên máy để lấy đồ hoạ.
 
 ## Dùng nhanh
 
@@ -31,8 +32,19 @@ Giải nén zip là chạy, không cần cài đặt. Tool chạy **song song, b
   **Cài đặt**), kéo thả file vào `AoE-MapCap.exe`, hoặc nút **Mở file khác...** trong app. Mỗi lần bấm đúp Windows hỏi quyền
   Administrator. Nếu bạn từng chọn "Open with" cho file `.aoerec` thì chọn lại AoE-MapCap một lần (Open with → Always).
 
-Các thẻ ở thanh bên: **Trận đã ghi**, **Điện thoại**, **Cài đặt**, **Phím tắt**, **Nhật ký**, **Lịch sử báo cáo**,
+Các thẻ ở thanh bên: **Trận đã ghi**, **Cài đặt**, **Phím tắt**, **Nhật ký**, **Lịch sử báo cáo**,
 **Góp ý / Báo lỗi**.
+
+## Ghi trận chơi qua GPlay
+
+GPlay không cho chương trình ngoài đọc game. AoE-MapCap tự xử lý việc này, bạn **không cần làm gì**: cứ mở AoE-MapCap rồi
+chơi trên GPlay, vào trận là tự ghi (bản AoE R2R của GPlay: thử nghiệm). App đặt một bộ đọc nhỏ của mình (`dsound.dll`) vào
+thư mục game GPlay; bộ đọc chỉ đọc bộ nhớ khi AoE-MapCap hỏi, không ghi, không sửa game.
+
+- Lần đầu, nếu game GPlay đã mở trước AoE-MapCap thì trận đó có thể không ghi được: tắt game mở lại là được.
+- GPlay có thể coi bộ đọc là phần mềm lạ trong game. Không muốn dùng, hoặc GPlay không cho vào game: **Cài đặt > Ghi trận
+  GPlay > Gỡ** (trả lại như cũ và tắt tự cài).
+- Game GPlay cài ở chỗ lạ mà app không tự thấy: **Cài đặt > Ghi trận GPlay > Chọn thư mục game...**
 
 ## Xem replay
 
@@ -40,8 +52,8 @@ Replay vẽ trực tiếp từ dữ liệu trận (không qua video) nên tua t�
 đội của người ghi.
 
 - **Tầm nhìn:** các thẻ ở góc phải trên. Bấm thẻ một người chơi, hoặc bấm tên người đó ở bảng chỉ số bên dưới, để xem đúng
-  những gì người đó thấy; máy quay bay tới nhà chính của họ và **máy quay tự động** bật lên. Bấm lại người đang xem để về
-  tầm nhìn cả đội. Thẻ **Toàn bản đồ** (F3) xem tất cả.
+  những gì người đó thấy; máy quay bay tới nhà chính của họ và **máy quay tự động** bật lên. Bấm lại người đang xem: máy
+  quay về quân của người đó (xem cả đội: bấm tên đội). Thẻ **Toàn bản đồ** (hoặc F / V) xem tất cả.
 - **Máy quay tự động (A):** tự theo giao tranh, rồi công trình đang xây, rồi dân làm việc. Tự kéo máy quay thì nó tắt.
 - **Bấm vào unit / công trình:** bảng thông tin như trong game (máu, công, giáp, tầm, tốc độ; "3+2" = gốc + nâng cấp). Bấm
   vào nhà để xem bảng quân và nâng cấp như người chơi thấy, cùng hàng đợi sinh quân.
@@ -50,10 +62,10 @@ Replay vẽ trực tiếp từ dữ liệu trận (không qua video) nên tua t�
 
 | Phím | Việc |
 |---|---|
-| P | phát / tạm dừng |
+| P hoặc F3 | phát / tạm dừng (F3 như trong game) |
 | `-` / `=` / `0` | chậm / nhanh (0,25x … 16x) / về 1x |
 | Backspace / J | lùi / tiến 15 giây |
-| F1 / F2 / F3 | tầm nhìn đội 1 / đội 2 / toàn bản đồ; V xoay vòng, F bật-tắt sương mù |
+| F1 / F2 | tầm nhìn đội 1 / đội 2; V xoay vòng (có toàn bản đồ), F bật-tắt sương mù |
 | 1–5 / Q–T | chọn người chơi đội 1 / đội 2; Space quay lại người đang chọn |
 | A | máy quay tự động |
 | O / X | bảng tỉ số / đổi cột kinh tế ↔ quân sự |
@@ -74,9 +86,11 @@ Game AoE chơi mạng theo kiểu mọi máy cùng mô phỏng: lệnh của **m
 đọc các lệnh đó cùng tài nguyên, công nghệ, quân của từng người (chỉ đọc, như phần ghi trận) và so với bộ luật dưới đây.
 Mọi thứ app kết luận đều dựa trên dữ liệu có trong file trận, nên xem lại và kiểm chứng được.
 
-Phát hiện thì: chuông cảnh báo (ô **Báo âm thanh khi có hack** ở thanh bên), thẻ đỏ ở góc phải trên cửa sổ app, và trận đó
-hiện **⚠** trong Trận đã ghi kèm tên người hack, loại hack, phút xảy ra. Chi tiết ghi rõ unit theo tên thường gọi, ví dụ
-"di chuyển ngựa dò #17299 của P5 (tên người chơi)".
+Phát hiện thì: dòng chữ đỏ hiện ngay trên màn hình game (tên người đó, loại hack, giờ game; ô **Báo tin nhắn khi có hack** ở
+thanh bên, mặc định bật), thẻ đỏ ở góc phải trên cửa sổ app, và trận đó hiện **⚠** trong Trận đã ghi kèm tên người hack, loại
+hack, phút xảy ra. Chi tiết ghi rõ unit theo tên thường gọi, ví dụ "di chuyển ngựa dò #17299 của P5 (tên người chơi)". Dòng
+chữ là một lớp của AoE-MapCap nằm trên cửa sổ game, chỉ bạn thấy, không gửi chat cho ai. Muốn nghe chuông thì bật thêm ô **Báo
+âm thanh khi có hack**.
 
 ### Các luật
 
@@ -85,18 +99,20 @@ hiện **⚠** trong Trận đã ghi kèm tên người hack, loại hack, phút
 | L1 | Điều khiển / xoá thú, vật thể Gaia | Ra lệnh hoặc xoá thú rừng, cây, mỏ (lùa voi, linh dương về nhà; xoá để lấy thịt ngay) |
 | L2 | Điều khiển quân / nhà của người khác | Ra lệnh cho quân hoặc nhà của người chơi khác, kể cả đồng minh |
 | L3 | Xoá quân / nhà của người khác | Gửi lệnh xoá thứ không phải của mình |
-| L5 | Dùng lệnh cheat khi phòng không bật cheat | Tạo unit, tự cộng tài nguyên (kể cả cộng từng ít một), xây tức thì |
-| L7 | Ra quân / nâng cấp thứ chưa mở | Chưa đủ đời, thiếu nhà, hoặc văn minh không có |
+| L5 | Dùng lệnh cheat | Tạo unit, mã cheat, xây tức thì, lệnh cố ý làm văng game của cả phòng. Gõ mã cheat thì game văng dù phòng có bật cheat, nên chỉ tool hack mới gửi được |
+| R1 | Hack tài nguyên | Tự cộng tài nguyên bằng tool (kể cả cộng từng ít một), cống nạp kiểu giao diện game không làm được, đổi loại tài nguyên |
+| R2 | Hack ra nhanh 1 dân | Ra thẳng dân ở dạng đang làm nghề bằng tool: dân ra ngay, không mất thời gian sinh |
 | S1 | Tài nguyên vượt 1.000.000 | |
 | S2 | Tài nguyên tăng đột biến | Tăng từ 1.000 trở lên trong 1 giây mà không phải được cống nạp hay được hoàn tiền |
-| S3 | Có unit chỉ cheat mới có | Lính hạt nhân, Photon Man, Medusa... |
+| S3 | Có quân / nhà chỉ hack mới có | Thứ mà giao diện game không có nút nào tạo ra: lính hạt nhân, Photon Man, Medusa, hàng rào giá 0... |
 | M1 | Nghi hack map sáng | Ra lệnh thẳng vào quân, nhà đối phương hoặc bụi quả, mỏ, thú ở vùng mình và đồng đội **chưa từng khám phá** |
-| L4 | Ép người khác đầu hàng | **Tắt sẵn**: từng báo oan khi đối thủ thoát hoặc rớt mạng |
+| C3 | Nghiêm trọng: hack ép thua + chat vu khống | Người vừa tố hack trong chat bị tool đá khỏi trận, kèm dòng chat giả mang tên người đó |
 
 Bật / tắt từng luật ở **Cài đặt → Phát hiện hack** (áp dụng từ trận ghi kế tiếp).
 
 Ngoài ra có một mức **ghi nhận**, không phải kết luận hack: "Có dấu hiệu cài tool hack". Đó là khi một người gửi lệnh của
-tool hack nhưng chưa cộng gì. Mức này không báo động, chỉ lưu vào file trận và gửi kèm khi bạn báo cáo.
+tool hack nhưng chưa cộng gì. Mức này và vài dấu hiệu chưa chắc chắn khác không báo động, chỉ lưu vào file trận để kiểm tra
+luật (xem [Dữ liệu app gửi đi](#dữ-liệu-app-gửi-đi)).
 
 ### Những gì app cố ý không báo
 
@@ -105,7 +121,7 @@ tool hack nhưng chưa cộng gì. Mức này không báo động, chỉ lưu v�
 - **Quân vừa bị thầy tu phù:** lệnh của chủ cũ trong vài giây đầu không tính.
 - **Hoàn tiền:** huỷ nghiên cứu, huỷ hàng đợi sinh quân, mất công trình, hết ván.
 - **Bấm sớm:** bấm nút lên đời / nâng cấp ngay trước khi đủ điều kiện mà game bỏ qua lệnh đó.
-- **Phòng bật cheat:** các luật L5, S1, S2, S3 không áp dụng.
+- **Phòng bật cheat:** chỉ lệnh xây tức thì không tính, mọi luật khác vẫn áp dụng.
 
 ### Giới hạn
 
@@ -131,14 +147,6 @@ Thỉnh thoảng khi mở app bạn có thể thấy một hộp **THÔNG BÁO**
 Bấm **Đã hiểu** thì thông báo đó không hiện lại. Thông báo đi kèm lượt "mở app" gửi tới máy chủ thống kê, app không mở
 thêm kết nối nào khác.
 
-## Xem trận trên điện thoại
-
-App Android **AoE-MapCap** (repo riêng: [AoEMapCap-Mobile](https://github.com/trandinhnamuet/AoEMapCap-Mobile),
-[tải APK mới nhất](https://github.com/trandinhnamuet/AoEMapCap-Mobile/releases/latest/download/AoE-MapCap.apk)) xem lại
-trận đã ghi như trình xem trên máy tính. Trên máy tính vào thẻ **Điện thoại**, bật "Cho điện thoại xem trận" rồi quét mã
-QR bằng app (hoặc bằng camera để xem trên trình duyệt). Điện thoại dùng mạng nào cũng được. Máy tính chỉ gửi file ghi
-trận, điện thoại tự dựng và phát ngay; trận đã mở được lưu trên điện thoại.
-
 ## Cập nhật
 
 Mỗi khi mở (và 6 giờ một lần) app tự xem có bản mới chưa. Có bản mới thì hiện thanh **Có bản mới vN**: **Có gì mới** xem
@@ -148,13 +156,18 @@ Không có mạng vẫn dùng bình thường. Mỗi bản có gì mới:
 
 ## Dữ liệu app gửi đi
 
-Lần mở đầu tiên app hiện thông báo về các mục dưới đây (kèm ô tích Khởi động cùng Windows) trước khi gửi gì đi.
+Dưới đây là toàn bộ dữ liệu app gửi đi. Lần mở đầu tiên app ghi một dòng nhắc về việc này vào thẻ **Nhật ký**.
 
 - **Thống kê sử dụng:** mỗi lần mở app và mỗi trận ghi xong, app gửi một lượt lên Cloudflare: **mã máy ngẫu nhiên** (lưu ở
   `%APPDATA%\AoE-MapCap\install_id`), **tên người chơi** (nickname của người ghi), phiên bản; máy nhận ghi thêm địa chỉ
-  IP. Không gửi nội dung trận. Tắt trong thẻ **Cài đặt** (bỏ ô "Gửi thống kê sử dụng").
-- **Báo cáo hack:** chỉ khi bạn bấm gửi: file trận, mã máy, phiên bản, tên trong game của bạn, người bị nghi và ghi chú.
-- **Điện thoại:** file trận đi qua trạm chuyển tiếp chỉ khi bạn bật "Cho điện thoại xem trận".
+  IP.
+- **Trận app phát hiện có hack:** app tự gửi file của trận đó (kèm mã máy, phiên bản, tên trong game của bạn, địa chỉ IP) để
+  admin kiểm tra luật phát hiện có báo oan không, kể cả trận chỉ có dấu hiệu chưa chắc chắn mà app không báo trong game. App
+  gửi lúc bạn không chơi, vào trận thì ngừng ngay. File trận gồm diễn biến trận, tên các người chơi, chat bạn thấy trong game và
+  thao tác chuột / phím của bạn trong trận. Trận không có phát hiện gì thì không gửi.
+- **Báo cáo hack bạn tự gửi:** file trận, mã máy, phiên bản, tên trong game của bạn, địa chỉ IP, người bị nghi và ghi chú.
+
+**Tắt:** thẻ **Cài đặt**, bỏ ô "Gửi thống kê sử dụng ..." rồi bấm Lưu cài đặt: app thôi gửi cả thống kê lẫn trận có hack.
 
 ## Kiểm tra file tải về
 
@@ -164,8 +177,8 @@ từ trang Releases của repo này.
 
 ## Lưu ý
 
-- `meme.dll` của AoE-HD / AOE1R là anti-hack. Tool chỉ mở handle đọc, không sửa gì, nhưng không thể bảo đảm tuyệt đối
-  anti-hack không phản ứng.
+- Sảnh game có thể có phần mềm chống hack riêng. Tool chỉ mở handle đọc, không sửa gì, nhưng không thể bảo đảm tuyệt đối phần
+  mềm đó không phản ứng.
 - Hỗ trợ EMPIRESX.EXE, EMPIRESX_HD.EXE, EMPIRESX_HDR.EXE, empires.exe của AoE-HD và Empiresx.exe / Empiresx_n.exe /
   Empiresx_r.exe của AOE1R (XArena); các sảnh khác dùng cùng bản game cũng ghi được. Exe khác hẳn (ví dụ AoE gốc không có
   Rise of Rome) thì app báo trong Nhật ký và không ghi.
